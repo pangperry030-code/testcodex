@@ -1,0 +1,348 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汪喵净界 | 宠物洗护店</title>
+  <style>
+    :root {
+      --bg: #fffaf2;
+      --card: #ffffff;
+      --text: #2e2a26;
+      --muted: #6d655e;
+      --brand: #ff7a45;
+      --brand-dark: #e56231;
+      --line: #f1dfcf;
+      --accent: #ffd8a8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: radial-gradient(circle at top right, #ffe7cf, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 250, 242, 0.9);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 20px;
+    }
+
+    .logo span { color: var(--brand); }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 70px 0 50px;
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #7a451b;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.12;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--brand-dark); }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(255, 122, 69, 0.1);
+    }
+
+    .hero-card h3 { margin-top: 0; }
+
+    .hero-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .hero-card li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 14px;
+    }
+
+    .hero-card li:last-child { border-bottom: 0; }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card h4 { margin-top: 0; margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .price {
+      margin-top: 10px;
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    form {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin: 10px 0 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #e9d8c8;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 14px;
+      background: #fffefb;
+    }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    .store-info {
+      background: linear-gradient(160deg, #fff, #fff3e6);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    footer {
+      padding: 24px 0 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid-3,
+      .booking {
+        grid-template-columns: 1fr;
+      }
+
+      .nav nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">汪喵<span>净界</span></div>
+      <nav>
+        <a href="#services">服务</a>
+        <a href="#pricing">价格</a>
+        <a href="#booking">预约</a>
+        <a href="#contact">门店</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">安心洗护 · 温柔护理 · 全程可视</span>
+        <h1>让每一只毛孩子<br />都干净、轻松、开心回家</h1>
+        <p>我们提供犬猫分区洗护、草本香波护理、毛发精修与基础健康检查。专业美容师一对一服务，减少应激，照顾每一份小情绪。</p>
+        <a class="btn btn-primary" href="#booking">立即预约</a>
+      </div>
+      <aside class="hero-card">
+        <h3>本周热门套餐</h3>
+        <ul>
+          <li>小型犬深层清洁 + 吹剪造型</li>
+          <li>猫咪无麻舒缓洗护 + 护爪</li>
+          <li>换季掉毛管理 + 皮毛调理</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">服务项目</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h4>基础净护</h4>
+          <p class="muted">洁耳、修甲、腹底清理、温和清洁，适合日常维护。</p>
+        </article>
+        <article class="card">
+          <h4>精致美容</h4>
+          <p class="muted">按体型和毛量设计修剪方案，打造自然有型的外观。</p>
+        </article>
+        <article class="card">
+          <h4>舒缓养护</h4>
+          <p class="muted">针对敏感皮肤和掉毛期，提供草本护理与保湿调理。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">参考价格</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h4>小型犬洗护</h4>
+          <p class="muted">适用体重 1-8kg</p>
+          <div class="price">¥88 起</div>
+        </article>
+        <article class="card">
+          <h4>中大型犬洗护</h4>
+          <p class="muted">适用体重 8kg 以上</p>
+          <div class="price">¥128 起</div>
+        </article>
+        <article class="card">
+          <h4>猫咪舒缓洗护</h4>
+          <p class="muted">含去浮毛与护毛素</p>
+          <div class="price">¥158 起</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="booking" class="booking">
+      <div>
+        <h2 class="section-title">在线预约</h2>
+        <p class="muted">提交后我们会在营业时间内尽快与你确认预约时段。</p>
+        <form id="bookForm">
+          <label for="name">主人姓名</label>
+          <input id="name" name="name" required />
+
+          <label for="pet">宠物类型</label>
+          <select id="pet" name="pet" required>
+            <option value="">请选择</option>
+            <option>狗狗</option>
+            <option>猫咪</option>
+            <option>其他小宠</option>
+          </select>
+
+          <label for="service">预约项目</label>
+          <select id="service" name="service" required>
+            <option value="">请选择</option>
+            <option>基础净护</option>
+            <option>精致美容</option>
+            <option>舒缓养护</option>
+          </select>
+
+          <label for="note">备注</label>
+          <textarea id="note" name="note" placeholder="如：怕吹风、皮肤敏感、希望保留长度等"></textarea>
+
+          <button class="btn btn-primary" type="submit" style="margin-top: 12px;">提交预约</button>
+        </form>
+      </div>
+
+      <aside id="contact" class="store-info">
+        <h3>门店信息</h3>
+        <p><strong>地址：</strong>北京理工大学</p>
+        <p><strong>营业时间：</strong>10:00 - 20:30（周一至周日）</p>
+        <p><strong>电话：</strong>400-888-5200</p>
+        <p><strong>温馨提示：</strong>首次到店可享 9 折洗护体验，节假日建议提前 1-2 天预约。</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 汪喵净界宠物洗护店 · 用心对待每一位毛孩子
+  </footer>
+
+  <script>
+    document.getElementById('bookForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('预约信息已提交，我们会尽快联系您确认时间。');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
+
